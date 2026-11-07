@@ -10,8 +10,8 @@
 | --- | --- |
 | `docs/STATUS.md` | Current stage, next slice, environment facts, gotchas. Read first; update in every slice PR |
 | `docs/SETUP.md` | Everything not done: settings and secrets (where and how), security fixes, gaps, backlog, open questions, future ideas. Add a row whenever you leave something unfinished |
-| `docs/case-study.md` | Decisions and trade-offs for business readers. Add a row when a slice makes a significant decision |
-| `docs/README.md` | Index of every document |
+| `docs/compliance/` | Personal-data inventory and other compliance drafts. Update when a personal-data field is added, moved or dropped |
+| `docs/runbooks/operations.md` | Backups, rollback, alerts, incident and breach response |
 | `README.md` | Folder map and page list. Update it when you add a top-level folder, package or page |
 | `docs/discovery/discovery-summary.md` | Requirement, story, risk and question IDs. Cite these IDs |
 | `docs/design/` | Design pack |
@@ -50,11 +50,10 @@ Do not trade these away for convenience; raise an ADR instead.
 1. **Ship slices, not items.** One branch and PR per slice; list every backlog ID in the PR.
 2. **CI is the gate.** Run the checks before pushing; merge when CI and the preview are green.
 3. **Review what's risky.** Run `security-compliance-reviewer` on slices that change migrations or access control, auth, data import, AI payloads or prompts, or add an external service.
-4. **Docs follow contracts.** Edit a design doc when a contract changes; decisions get ADRs; implementation notes go in the PR.
+4. **Docs follow contracts.** Edit a design doc when a contract changes; decisions get ADRs; scope changes update the discovery IDs; implementation notes go in the PR.
 5. **Flag unfinished work in `docs/SETUP.md`** in the same PR. Secrets go into the host's secret store as Secret/Sensitive, never under a public prefix.
 6. **Migrations are backward compatible**: expand, deploy, contract.
 7. **Keep `docs/STATUS.md` current** in every slice PR.
-8. **Record significant decisions in `docs/case-study.md`.**
 
 ## Working with other agents
 

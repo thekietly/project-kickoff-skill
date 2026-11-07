@@ -62,3 +62,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: false
+
+  sast:
+    name: code scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Semgrep CE runs free on private repos; CodeQL needs GitHub Code Security there.
+      - run: pipx run --spec semgrep==1.182.1 semgrep scan --config p/default --error --metrics=off

@@ -1,0 +1,7 @@
+# Generated only when more than one person writes code. Pair with "Require review from Code Owners" in branch protection.
+*                     @{{owner}}
+{{migrations path}}/  @{{owner}}
+{{auth path}}/        @{{owner}}
+.github/              @{{owner}}
+.claude/              @{{owner}}
+CLAUDE.md             @{{owner}}

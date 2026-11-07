@@ -44,7 +44,7 @@ From a real project built slice by slice in two days with security reviews on ri
 
 - **A shared hand-off note (STATUS) and an open-work register (SETUP) beat chat history.** New sessions and agents read the repo, not the conversation.
 - **Ship slices with a security review only where risk is**; the reviews caught real issues in almost every risky slice.
-- **Writing the trade-off down changes the decision.** Writing the scenarios and the case study refined several rules.
+- **Writing the trade-off down changes the decision.** Writing the scenarios and each ADR's alternatives refined several rules.
 - **Verify agent reports.** A subagent's summary is a claim; check the diff or rerun the tests.
 - **The shell is often zsh**: unquoted variables holding several words don't split; loop or use `xargs`.
 - **Agents and skills added mid-session load only in a new session.**

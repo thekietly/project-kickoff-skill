@@ -26,3 +26,12 @@ jobs:
             echo "$path -> $code"
             [ "$code" = 200 ] || exit 1
           done
+      - name: Security headers present
+        run: |
+          headers=$(curl -sSI "$BASE_URL/" | tr 'A-Z' 'a-z')
+          missing=0
+          for h in strict-transport-security content-security-policy x-content-type-options referrer-policy; do
+            echo "$headers" | grep -q "^$h:" || { echo "missing: $h"; missing=1; }
+          done
+          echo "$headers" | grep -qE '^x-frame-options:|^content-security-policy:.*frame-ancestors' || { echo "missing: frame-ancestors or x-frame-options"; missing=1; }
+          exit $missing
