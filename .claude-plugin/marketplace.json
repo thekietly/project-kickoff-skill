@@ -1,0 +1,11 @@
+{
+  "name": "project-kickoff",
+  "owner": { "name": "kietly-web" },
+  "plugins": [
+    {
+      "name": "project-kickoff",
+      "source": "./",
+      "description": "Kick off new projects with interview-driven rules, docs, reviewers, skills and CI guardrails."
+    }
+  ]
+}

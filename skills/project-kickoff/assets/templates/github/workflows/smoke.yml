@@ -1,0 +1,28 @@
+# Post-deploy smoke test. Vercel reports deploys as commit statuses, so trigger on `status`, not `deployment_status`.
+name: Smoke test production
+
+on:
+  status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: github.event_name == 'workflow_dispatch' || (github.event.context == 'Vercel' && github.event.state == 'success' && contains(github.event.branches.*.name, 'main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BASE_URL: ${{ vars.PRODUCTION_URL || '{{https://your-app.example}}' }}
+    steps:
+      - name: Key pages return 200
+        run: |
+          for path in / {{/sign-in}} /robots.txt /sitemap.xml; do
+            for attempt in 1 2 3; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE_URL$path") && [ "$code" = 200 ] && break
+              sleep 10
+            done
+            echo "$path -> $code"
+            [ "$code" = 200 ] || exit 1
+          done

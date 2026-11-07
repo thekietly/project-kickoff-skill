@@ -1,0 +1,8 @@
+{
+  "name": "project-kickoff",
+  "description": "Start a new software project the right way: interview, non-negotiables, governance docs, reviewer agents, project skills and CI guardrails, so design and security are right from day one.",
+  "version": "0.1.0",
+  "author": { "name": "kietly-web" },
+  "license": "MIT",
+  "keywords": ["project-setup", "security", "governance", "claude-code", "skills"]
+}
