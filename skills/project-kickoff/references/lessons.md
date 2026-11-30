@@ -24,6 +24,11 @@ From a real project built slice by slice in two days with security reviews on ri
 - **Free tiers have hidden limits.** Hobby cron runs at most daily; database previews per PR hit branch caps; OAuth providers allow no wildcard redirect URIs, so previews can't use social sign-in.
 - **Branch protection off means auto-merge merges immediately**, before CI. Wait for CI by hand until checks are required.
 - **New package managers block recent releases and unapproved build scripts** (pnpm minimum release age, `allowBuilds`). Pick versions at least a week old; approve build scripts explicitly.
+- **A secret scan can fail without any secret.** gitleaks-action lists the pull request's commits through the GitHub API; with a workflow token limited to `contents: read` it fails with "Resource not accessible by integration". Give the secret-scan job `pull-requests: read`.
+- **CI on an empty repo fails for the wrong reason.** The kickoff PR has no `package.json`, so install, lint and audit fail. Guard those jobs with `hashFiles('package.json') != ''` and remove the guard in the first app slice.
+- **Tooling lags new compiler majors.** typescript-eslint (used by eslint-config-next) refused TypeScript 7.0, so lint crashed. Pin the previous major (6.x) until the linter supports the new one.
+- **A CSP nonce needs dynamic rendering.** A per-request nonce set in Next.js middleware/proxy only reaches pages rendered per request; a statically prerendered page has no nonce and its scripts are blocked. Call `await connection()` in the root layout, and check in a browser that every script carries the nonce.
+- **Public-by-design config can look like a secret.** Firebase's web `apiKey` matches a "no API keys in public env names" check. Use an exact-name allowlist with a written reason and restrict the key by HTTP referrer, rather than renaming it to slip past the pattern.
 
 ## Database and migrations
 
