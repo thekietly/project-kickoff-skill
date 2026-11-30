@@ -55,7 +55,7 @@ Run `scripts/scaffold.sh <project-dir>` (add `--team` when more than one person 
 | `.github/CODEOWNERS` | Only with `--team`: owner review on migrations, auth, CI and agent config |
 | `.github/dependabot.yml`, `.gitignore`, `scripts/check-public-env.sh` | Supply chain and secret hygiene |
 
-`README-folder-map.md` isn't copied: merge it into `README.md` by hand. `CLAUDE.md` "Where things are" is the only document index; don't add another. The CI template assumes Node and pnpm; translate it for other stacks while keeping the same gates (checks, code scan, dependency audit, secret scan, PR description) plus the post-deploy smoke test.
+`README-folder-map.md` isn't copied: merge it into `README.md` by hand. `CLAUDE.md` "Where things are" is the only document index; don't add another. The CI template assumes Node and pnpm; translate it for other stacks while keeping the same gates (checks, code scan, dependency audit, secret scan, PR description) plus the post-deploy smoke test. Its `check` and `audit` jobs skip while there is no `package.json`, so the kickoff PR stays green; the first app slice removes that guard.
 
 Pin every GitHub Action to a full commit SHA with `scripts/pin-actions.sh <project-dir>`: it picks each action's newest stable release at least 7 days old and rewrites the `uses:` lines. Read its output; a new major version can rename inputs.
 
